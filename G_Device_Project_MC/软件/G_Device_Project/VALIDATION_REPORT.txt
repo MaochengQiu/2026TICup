@@ -1,0 +1,43 @@
+G Device Project fixed-version validation report
+================================================
+
+Configuration
+- Fs: 3,200,000 Hz
+- FFT length: 8192
+- Bin spacing: 390.625 Hz
+- ADC simulation: 12-bit, 3.3 V, nominal analog gain 8x
+
+Host algorithm tests
+1) example_1_3_4
+   f0 = 10500.002 Hz
+   detected orders = 1, 3, 4
+   amplitudes = 24.999, 79.997, 49.999 mV peak
+   reconstructed Upp = 253.914 mV (reference 253.920 mV)
+   reconstructed Urms = 69.008 mV (reference 69.011 mV)
+
+2) upper_band_1_2_4
+   f0 = 123399.984 Hz
+   highest component = 493599.94 Hz
+   amplitudes = 70.000, 30.000, 20.000 mV peak
+
+3) jammer_guard
+   f0 = 99999.984 Hz
+   1.2 MHz residual jammer detected in guard band
+   valid-band amplitudes recovered within 0.01 mV in simulation
+
+4) weak_fundamental
+   fundamental = 20 mV peak, second harmonic = 90 mV peak
+   algorithm correctly selected the lower-frequency fundamental
+
+Result: ALL HOST ALGORITHM TESTS PASSED
+
+Static checks
+- All Core/Src files passed Clang arm-none-eabi Cortex-M7 syntax checking.
+- Keil project contains no duplicate source paths.
+- Every Core/Src .c file is included in the Keil project.
+- Stale failed build objects/logs were removed.
+
+Not claimed
+- No physical STM32H743 board or analog front end was available in this environment.
+- No Keil/ARMCC executable was available here, so a final AXF/HEX was not generated.
+- Hardware calibration values remain nominal placeholders until measured on the actual board.

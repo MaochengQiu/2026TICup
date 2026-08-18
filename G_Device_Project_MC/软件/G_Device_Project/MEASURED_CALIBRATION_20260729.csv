@@ -1,0 +1,5 @@
+﻿test_frequency_hz,generator_vpp_mV,old_display_upp_mV,inferred_forward_gain_adc_over_input
+25000,200,24.45,0.978
+25000,250,30.49,0.97568
+25000,500,61.0,0.976
+average,,,0.9765

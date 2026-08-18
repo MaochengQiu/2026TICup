@@ -1,0 +1,31 @@
+rm -f test_measure
+cc -std=c11 -O2 -Wall -Wextra -Werror -DHOST_TEST -I../../Core/Inc test_measure.c ../../Core/Src/fft_engine.c ../../Core/Src/calibration.c ../../Core/Src/interference.c ../../Core/Src/measure.c -lm -o test_measure
+./test_measure
+example_1_3_4: f0=10500.001 lines=3 Upp=0.253921/0.253920 RMS=0.069011/0.069011 mode=0
+  line0 order=1 f=10500.00 A=0.024999 expected=0.025000
+  line1 order=3 f=31500.00 A=0.080001 expected=0.080000
+  line2 order=4 f=42000.00 A=0.050000 expected=0.050000
+upper_band_1_2_4: f0=123400.000 lines=3 Upp=0.147479/0.147481 RMS=0.055678/0.055678 mode=0
+  line0 order=1 f=123400.00 A=0.070000 expected=0.070000
+  line1 order=2 f=246800.00 A=0.030001 expected=0.030000
+  line2 order=4 f=493600.00 A=0.019999 expected=0.020000
+jammer_guard: f0=100000.000 lines=3 Upp=0.124019/0.124007 RMS=0.040926/0.040927 mode=1
+  line0 order=1 f=100000.00 A=0.050001 expected=0.050000
+  line1 order=3 f=300000.00 A=0.024996 expected=0.025000
+  line2 order=4 f=400000.00 A=0.014997 expected=0.015000
+weak_fundamental: f0=197299.984 lines=2 Upp=0.205755/0.205752 RMS=0.065193/0.065192 mode=0
+  line0 order=1 f=197299.98 A=0.020000 expected=0.020000
+  line1 order=2 f=394599.97 A=0.090001 expected=0.090000
+edge_10k: f0=9999.998 lines=1 Upp=0.079991/0.080000 RMS=0.028281/0.028284 mode=0
+  line0 order=1 f=10000.00 A=0.039995 expected=0.040000
+edge_20k: f0=19999.998 lines=1 Upp=0.080002/0.080000 RMS=0.028285/0.028284 mode=0
+  line0 order=1 f=20000.00 A=0.040001 expected=0.040000
+edge_190k: f0=189999.984 lines=1 Upp=0.079992/0.080000 RMS=0.028281/0.028284 mode=0
+  line0 order=1 f=189999.98 A=0.039996 expected=0.040000
+edge_200k: f0=200000.000 lines=1 Upp=0.079984/0.080000 RMS=0.028278/0.028284 mode=0
+  line0 order=1 f=200000.00 A=0.039992 expected=0.040000
+single_300k: f0=299999.969 lines=1 Upp=0.079974/0.080000 RMS=0.028275/0.028284 mode=0
+  line0 order=1 f=299999.97 A=0.039987 expected=0.040000
+edge_500k: f0=499999.969 lines=1 Upp=0.079975/0.080000 RMS=0.028275/0.028284 mode=0
+  line0 order=1 f=499999.97 A=0.039988 expected=0.040000
+ALL HOST ALGORITHM TESTS PASSED

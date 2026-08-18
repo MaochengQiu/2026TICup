@@ -1,0 +1,22 @@
+; STM32H743VG - Bank1 Flash + AXI SRAM linker layout
+; Compatible with ARM Compiler 5 / armlink.
+;
+; Flash Bank1 : 0x08000000, 0x00080000 (512 KB)
+; AXI SRAM    : 0x24000000, 0x00080000 (512 KB)
+
+LR_IROM1 0x08000000 0x00080000
+{
+    ER_IROM1 0x08000000 0x00080000
+    {
+        *.o (RESET, +First)
+        *(InRoot$$Sections)
+        .ANY (+RO)
+        .ANY (+XO)
+    }
+
+    RW_AXI_SRAM 0x24000000 0x00080000
+    {
+        signal_capture.o (.ram_d2)
+        .ANY (+RW +ZI)
+    }
+}

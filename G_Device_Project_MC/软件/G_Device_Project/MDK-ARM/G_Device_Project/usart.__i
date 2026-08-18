@@ -1,0 +1,5 @@
+--c99 --gnu -c --cpu Cortex-M7.fp.dp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ..\Core\Inc
+-I.\RTE\_G_Device_Project
+-ID:\keil_packs\ARM\CMSIS\6.3.0\CMSIS\Core\Include
+-D__UVISION_VERSION="543" -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H743xx
+-o g_device_project\usart.o --omf_browse g_device_project\usart.crf --depend g_device_project\usart.d "../Core/Src/usart.c"
