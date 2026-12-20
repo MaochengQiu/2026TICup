@@ -1,0 +1,12 @@
+# Keil target output directories
+/G_Device_Project_MC/软件/G_Device_Project/MDK-ARM/G_Device_Project/
+/H743_Instrument_Template/MDK-ARM/H743_Instrument_Template/
+
+# Keil local layout and assembler listings
+*.uvguix.*
+/G_Device_Project_MC/软件/G_Device_Project/MDK-ARM/startup_stm32h743xx.lst
+/H743_Instrument_Template/MDK-ARM/startup_stm32h743xx.lst
+
+# Host test executable
+/G_Device_Project_MC/软件/G_Device_Project/tests/host/test_measure
+/G_Device_Project_MC/软件/G_Device_Project/tests/host/test_measure.exe

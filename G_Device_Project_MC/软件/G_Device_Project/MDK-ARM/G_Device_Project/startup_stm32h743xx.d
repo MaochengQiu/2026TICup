@@ -1,1 +1,0 @@
-g_device_project\startup_stm32h743xx.o: startup_stm32h743xx.s
